@@ -1,0 +1,59 @@
+<%-- Include selepas <body>. Page yang include mesti declare taglib "c" dulu. --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Lato','Segoe UI',Arial,sans-serif; background: #d6e6f2; color: #333; }
+
+    /* Navbar */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 28px; border-bottom: 2px solid #b9c9ee; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 38px; }
+    .brand span { font-weight: 700; font-size: 13px; letter-spacing: .5px; }
+    .menu { display: flex; align-items: center; gap: 28px; }
+    .menu a { text-decoration: none; color: #333; font-size: 12px; letter-spacing: .5px; }
+    .menu a:hover { color: #1f6feb; }
+    .menu a.logout { background: #ef4b4b; color: #fff; padding: 7px 14px; border-radius: 4px; font-weight: 700; }
+    .dropdown { position: relative; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 170px; background: #fff;
+                     border-radius: 6px; padding: 6px 0; box-shadow: 0 3px 10px rgba(0,0,0,.15); z-index: 10; }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 9px 16px; white-space: nowrap; }
+
+    /* Layout */
+    .wrap { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+    .wrap h1 { margin: 0 0 4px; font-size: 30px; }
+    .sub { font-size: 12px; color: #667; margin: 0 0 20px; }
+    .msg-fail { color: #c0392b; font-size: 12px; margin-bottom: 10px; }
+
+    /* Status badge */
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .pending   { background: #fbe88a; color: #6a5600; }
+    .approved  { background: #2f8de4; color: #fff; }
+    .rejected  { background: #e03a3a; color: #fff; }
+    .completed { background: #2e9e5b; color: #fff; }
+</style>
+
+<div class="navbar">
+    <div class="brand">
+        <img src="${ctx}/images/KSCC.png" alt="logo">
+        <span>KUALA SELANGOR CABIN CAMP</span>
+    </div>
+    <div class="menu">
+        <a href="${ctx}/">DASHBOARD</a>
+        <div class="dropdown">
+            <a href="#">MANAGE &#9662;</a>
+            <div class="dropdown-menu">
+                <a href="${ctx}/ManageCustomerDetailsForm.jsp">MANAGE CUSTOMER</a>
+                <a href="${ctx}/ManageBookingForm.jsp">MANAGE BOOKING</a>
+                <a href="${ctx}/">MANAGE TASK</a>
+                <a href="${ctx}/managePaymentForm.jsp">MANAGE PAYMENT</a>
+                <a href="${ctx}/">MANAGE FEEDBACK</a>
+                <a href="${ctx}/">MANAGE PACKAGE</a>
+                <a href="${ctx}/">MANAGE AVAILABILITY</a>
+            </div>
+        </div>
+        <a href="${ctx}/">GENERATE REPORT</a>
+        <a href="${ctx}/profile.jsp">PROFILE</a>
+        <a href="${ctx}/LogoutServlet" class="logout">LOG OUT</a>
+    </div>
+</div>
